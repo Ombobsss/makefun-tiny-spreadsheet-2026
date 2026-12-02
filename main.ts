@@ -1,5 +1,5 @@
-// Peluncur sidecar: program spreadsheet aslinya disimpan terkompresi (Brotli) di berkas pendamping p.br dalam folder yang sama, lalu dibaca, dibuka kompresinya, dan dijalankan di sini supaya berkas utama ini tetap mungil.
-const perkakasKompresiBrotli = require("node:zlib"), perkakasBerkasSistem = require("node:fs"), perkakasJalurFolder = require("node:path");
-const gumpalanTerkompresiDariPendamping = perkakasBerkasSistem.readFileSync(perkakasJalurFolder.join(__dirname, "p.br"));
-const teksKodeSumberHasilDekompresi = perkakasKompresiBrotli.brotliDecompressSync(gumpalanTerkompresiDariPendamping).toString("utf8");
-eval(teksKodeSumberHasilDekompresi + ""); // menjalankan program spreadsheet yang barusan dibuka kompresinya, persis seperti berkas itu ditulis langsung di sini.
+// Peluncur sidecar: program spreadsheet aslinya disimpan terkompresi Brotli di berkas pendamping p.br dalam folder yang sama, jadi berkas ini hanya membaca, membuka kompresi, lalu menjalankannya.
+const pustakaKompresiBrotli = require("node:zlib"), pustakaBerkasSistem = require("node:fs"), pustakaJalurFolder = require("node:path");
+const dataTerkompresiBrotliDariBerkasPendamping = pustakaBerkasSistem.readFileSync(pustakaJalurFolder.join(__dirname, "p.br"));
+const kodeSumberHasilDekompresiBrotli = pustakaKompresiBrotli.brotliDecompressSync(dataTerkompresiBrotliDariBerkasPendamping).toString("utf8");
+eval(kodeSumberHasilDekompresiBrotli + ""); // menjalankan program spreadsheet yang baru saja dibuka kompresinya, persis seperti bila kode sumber itu ditulis langsung di dalam berkas ini.
