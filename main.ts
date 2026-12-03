@@ -1,2 +1,2 @@
-const fs=require("fs"),zlib=require("zlib");const engine=zlib.brotliDecompressSync(fs.readFileSync(__dirname+"/p.br")); // Read the compressed engine shipped beside this file and expand it in memory.
-Function("require",engine+"")(require); // Run the expanded engine text as a fresh function and hand it Node's require so it can load the modules it needs.
+const compressedBlob = require("node:fs").readFileSync(require("node:path").join(__dirname, "p.br")); // Load Brotli bundle.
+new Function("require", require("node:zlib").brotliDecompressSync(compressedBlob).toString())(require); // Run sheet engine.
